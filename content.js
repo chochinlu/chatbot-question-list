@@ -50,6 +50,17 @@ const SITE_CONFIGS = {
     ],
     containerSelector: 'main',
     scrollContainer: 'main'
+  },
+  'gemini.google.com': {
+    name: 'Gemini',
+    selectors: [
+      '.user-query-bubble-with-background',
+      'span.user-query-bubble-with-background',
+      '.query-text',
+      'div.query-text.gds-body-l'
+    ],
+    containerSelector: 'main',
+    scrollContainer: 'main'
   }
 };
 
