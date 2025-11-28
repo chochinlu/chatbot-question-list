@@ -21,12 +21,12 @@ const SITE_CONFIGS = {
   'claude.ai': {
     name: 'Claude',
     selectors: [
-      'div[data-is-streaming="false"]:has(> div.font-user-message)',
-      '.user-message-container',
-      'div.mb-4:has(div.prose)',
-      'div:has(> svg[data-icon="user"])'
+      'div[data-testid="user-message"]',
+      '.font-user-message',
+      'div.group.bg-bg-300',
+      'div.inline-flex.bg-bg-300'
     ],
-    containerSelector: 'div[role="presentation"]',
+    containerSelector: 'main',
     scrollContainer: 'main'
   },
   'grok.x.ai': {
