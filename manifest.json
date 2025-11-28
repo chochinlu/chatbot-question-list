@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Chat History Navigator",
+  "version": "1.0.0",
+  "description": "在 ChatGPT、Claude、Grok 中顯示問題導航側邊欄",
+  "permissions": ["activeTab"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://grok.x.ai/*",
+        "https://grok.com/*",
+        "https://x.com/grok*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["styles.css"],
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://grok.x.ai/*",
+        "https://grok.com/*",
+        "https://x.com/*"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat Navigator 圖示生成器</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    h1 {
+      color: #2196F3;
+      text-align: center;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .preview {
+      display: flex;
+      justify-content: space-around;
+      margin: 30px 0;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 6px;
+    }
+    .preview-item {
+      text-align: center;
+    }
+    .preview-item canvas {
+      border: 2px solid #ddd;
+      border-radius: 4px;
+      margin: 10px 0;
+    }
+    button {
+      background: #2196F3;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin: 5px;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #1976D2;
+    }
+    .controls {
+      text-align: center;
+      margin: 20px 0;
+    }
+    .status {
+      text-align: center;
+      margin: 20px 0;
+      color: #4CAF50;
+      font-weight: bold;
+    }
+    .instructions {
+      background: #e3f2fd;
+      padding: 15px;
+      border-radius: 6px;
+      margin: 20px 0;
+    }
+    .instructions ol {
+      margin: 10px 0;
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎨 Chat Navigator 圖示生成器</h1>
+
+    <div class="instructions">
+      <h3>使用說明：</h3>
+      <ol>
+        <li>點擊「生成圖示」按鈕預覽圖示</li>
+        <li>點擊「下載所有圖示」會自動下載三個 PNG 文件</li>
+        <li>將下載的文件移動到專案的 <code>icons/</code> 資料夾</li>
+      </ol>
+    </div>
+
+    <div class="preview">
+      <div class="preview-item">
+        <div>16x16</div>
+        <canvas id="canvas16" width="16" height="16"></canvas>
+      </div>
+      <div class="preview-item">
+        <div>48x48</div>
+        <canvas id="canvas48" width="48" height="48"></canvas>
+      </div>
+      <div class="preview-item">
+        <div>128x128</div>
+        <canvas id="canvas128" width="128" height="128"></canvas>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button onclick="generateIcons()">🎨 生成圖示</button>
+      <button onclick="downloadAll()">📥 下載所有圖示</button>
+    </div>
+
+    <div id="status" class="status"></div>
+  </div>
+
+  <script>
+    function drawIcon(canvas, size) {
+      const ctx = canvas.getContext('2d');
+
+      // 清空畫布
+      ctx.clearRect(0, 0, size, size);
+
+      // 繪製圓角矩形背景
+      const padding = size * 0.09;
+      const rectSize = size * 0.82;
+      const radius = size * 0.16;
+
+      ctx.fillStyle = '#2196F3';
+      ctx.beginPath();
+      ctx.roundRect(padding, padding, rectSize, rectSize, radius);
+      ctx.fill();
+
+      // 繪製白色 "Q" 字母
+      ctx.fillStyle = 'white';
+      ctx.font = `bold ${size * 0.55}px Arial, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('Q', size / 2, size * 0.52);
+    }
+
+    function generateIcons() {
+      const canvas16 = document.getElementById('canvas16');
+      const canvas48 = document.getElementById('canvas48');
+      const canvas128 = document.getElementById('canvas128');
+
+      drawIcon(canvas16, 16);
+      drawIcon(canvas48, 48);
+      drawIcon(canvas128, 128);
+
+      document.getElementById('status').textContent = '✓ 圖示已生成！';
+      setTimeout(() => {
+        document.getElementById('status').textContent = '';
+      }, 3000);
+    }
+
+    function downloadCanvas(canvas, filename) {
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function downloadAll() {
+      const canvas16 = document.getElementById('canvas16');
+      const canvas48 = document.getElementById('canvas48');
+      const canvas128 = document.getElementById('canvas128');
+
+      // 確保圖示已生成
+      if (canvas16.getContext('2d').getImageData(0, 0, 1, 1).data[3] === 0) {
+        generateIcons();
+      }
+
+      // 延遲下載，避免瀏覽器阻擋
+      setTimeout(() => downloadCanvas(canvas16, 'icon16.png'), 100);
+      setTimeout(() => downloadCanvas(canvas48, 'icon48.png'), 300);
+      setTimeout(() => downloadCanvas(canvas128, 'icon128.png'), 500);
+
+      document.getElementById('status').textContent = '✓ 開始下載圖示...';
+      setTimeout(() => {
+        document.getElementById('status').textContent = '✓ 下載完成！請將檔案移至 icons/ 資料夾';
+      }, 1000);
+    }
+
+    // 頁面載入時自動生成預覽
+    window.onload = generateIcons;
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Node modules
+node_modules/
+package-lock.json
+package.json
+
+# 圖示文件（需使用 icon-generator.html 生成）
+icons/*.png
+
+# 開發工具
+diagnose-grok.js
+
+# 系統文件
+.DS_Store
+Thumbs.db
+*.log

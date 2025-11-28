@@ -1,0 +1,289 @@
+/* ============================================================================
+   Chat History Navigator - Styles
+   ============================================================================ */
+
+/* Shadow DOM 隔離 */
+:host {
+  all: initial;
+}
+
+/* ============================================================================
+   側邊欄主容器
+   ============================================================================ */
+
+.nav-sidebar {
+  all: initial;
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 320px;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+  z-index: 999999;
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.nav-sidebar.collapsed {
+  transform: translateX(280px);
+}
+
+/* ============================================================================
+   標題欄
+   ============================================================================ */
+
+.nav-header {
+  padding: 16px;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(240, 240, 240, 0.9);
+  flex-shrink: 0;
+}
+
+.nav-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  font-family: inherit;
+}
+
+/* ============================================================================
+   控制按鈕
+   ============================================================================ */
+
+.nav-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-btn {
+  all: initial;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+  font-family: inherit;
+  line-height: 1;
+  display: inline-block;
+  box-sizing: border-box;
+}
+
+.nav-btn:hover {
+  background: #f5f5f5;
+  border-color: #999;
+}
+
+.nav-btn:active {
+  transform: scale(0.95);
+}
+
+/* ============================================================================
+   內容區域
+   ============================================================================ */
+
+.nav-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+/* 自訂滾動條 */
+.nav-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.nav-content::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.nav-content::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.nav-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================================================
+   問題項目
+   ============================================================================ */
+
+.question-item {
+  all: initial;
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  margin-bottom: 8px;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.question-item:hover {
+  background: #f0f7ff;
+  border-color: #2196f3;
+  transform: translateX(-2px);
+  box-shadow: 0 2px 8px rgba(33, 150, 243, 0.2);
+}
+
+.question-item:active {
+  transform: translateX(-1px);
+}
+
+/* ============================================================================
+   問題編號
+   ============================================================================ */
+
+.question-index {
+  all: initial;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  background: #2196f3;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  box-sizing: border-box;
+  line-height: 1;
+  padding-top: 2px;
+}
+
+/* ============================================================================
+   問題文字
+   ============================================================================ */
+
+.question-text {
+  all: initial;
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+  word-break: break-word;
+  font-family: inherit;
+  display: block;
+}
+
+/* ============================================================================
+   空狀態
+   ============================================================================ */
+
+.no-questions {
+  all: initial;
+  display: block;
+  text-align: center;
+  color: #999;
+  padding: 32px 16px;
+  font-size: 14px;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+/* ============================================================================
+   深色模式支援
+   ============================================================================ */
+
+@media (prefers-color-scheme: dark) {
+  .nav-sidebar {
+    background: rgba(30, 30, 30, 0.95);
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.5);
+  }
+
+  .nav-header {
+    background: rgba(45, 45, 45, 0.9);
+    border-bottom-color: #444;
+  }
+
+  .nav-header h3 {
+    color: #f0f0f0;
+  }
+
+  .nav-btn {
+    background: #3a3a3a;
+    border-color: #555;
+    color: #f0f0f0;
+  }
+
+  .nav-btn:hover {
+    background: #4a4a4a;
+    border-color: #777;
+  }
+
+  .nav-content::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .nav-content::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .nav-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .question-item {
+    background: #2a2a2a;
+    border-color: #444;
+  }
+
+  .question-item:hover {
+    background: #1e3a5f;
+    border-color: #2196f3;
+  }
+
+  .question-text {
+    color: #e0e0e0;
+  }
+
+  .no-questions {
+    color: #777;
+  }
+}
+
+/* ============================================================================
+   響應式設計（窄螢幕）
+   ============================================================================ */
+
+@media (max-width: 768px) {
+  .nav-sidebar {
+    width: 280px;
+  }
+
+  .nav-sidebar.collapsed {
+    transform: translateX(240px);
+  }
+
+  .nav-header h3 {
+    font-size: 14px;
+  }
+
+  .question-item {
+    padding: 10px;
+  }
+
+  .question-text {
+    font-size: 13px;
+  }
+}
