@@ -403,11 +403,19 @@ class NavigatorUI {
       block: 'center'
     });
 
-    question.element.style.transition = 'background-color 0.3s';
-    question.element.style.backgroundColor = '#ffeb3b';
+    // 柔和的高亮效果：左側邊框 + 微陰影 + 淡藍色背景
+    const el = question.element;
+    el.style.transition = 'all 0.3s ease';
+    el.style.backgroundColor = 'rgba(59, 130, 246, 0.08)';
+    el.style.borderLeft = '4px solid #3b82f6';
+    el.style.boxShadow = '0 0 0 2px rgba(59, 130, 246, 0.2)';
+    el.style.transform = 'scale(1.01)';
 
     setTimeout(() => {
-      question.element.style.backgroundColor = '';
+      el.style.backgroundColor = '';
+      el.style.borderLeft = '';
+      el.style.boxShadow = '';
+      el.style.transform = '';
     }, 3000);
   }
 }
