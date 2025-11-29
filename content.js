@@ -298,6 +298,7 @@ class NavigatorUI {
   constructor(parser) {
     this.parser = parser;
     this.isCollapsed = false;
+    this.isHidden = false;
     this.container = null;
     this.shadowRoot = null;
   }
@@ -305,9 +306,11 @@ class NavigatorUI {
   /**
    * 初始化 UI
    */
-  init() {
+  async init() {
     this.createShadowDOM();
+    await this.loadVisibilityState();
     this.render();
+    this.setupMessageListener();
   }
 
   /**
@@ -327,13 +330,66 @@ class NavigatorUI {
   }
 
   /**
+   * 從 chrome.storage 載入可見性狀態
+   */
+  async loadVisibilityState() {
+    try {
+      const result = await chrome.storage.sync.get(['sidebarVisible']);
+      this.isHidden = result.sidebarVisible === false;
+      console.log('[Navigator UI] 載入狀態:', this.isHidden ? '隱藏' : '顯示');
+    } catch (error) {
+      console.warn('[Navigator UI] 無法讀取狀態，使用預設值:', error);
+      this.isHidden = false;
+    }
+  }
+
+  /**
+   * 設置訊息監聽器
+   */
+  setupMessageListener() {
+    chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+      if (message.type === 'TOGGLE_SIDEBAR') {
+        console.log('[Navigator UI] 收到切換訊息:', message.visible);
+        this.isHidden = !message.visible;
+        this.updateVisibility();
+        sendResponse({ success: true });
+      }
+    });
+  }
+
+  /**
+   * 更新可見性（不重新渲染整個 UI）
+   */
+  updateVisibility() {
+    const sidebar = this.shadowRoot.querySelector('.nav-sidebar');
+    if (sidebar) {
+      if (this.isHidden) {
+        sidebar.classList.add('hidden');
+      } else {
+        sidebar.classList.remove('hidden');
+      }
+      console.log('[Navigator UI] 可見性已更新:', this.isHidden ? '隱藏' : '顯示');
+    }
+  }
+
+  /**
    * 渲染 UI
    */
   render() {
     const questions = this.parser.parseQuestions();
 
     const sidebar = document.createElement('div');
-    sidebar.className = `nav-sidebar ${this.isCollapsed ? 'collapsed' : ''}`;
+    sidebar.className = `nav-sidebar ${this.isCollapsed ? 'collapsed' : ''} ${this.isHidden ? 'hidden' : ''}`;
+
+    // 垂直標籤欄（收縮時顯示）
+    const tabHTML = `
+      <div class="nav-tab ${this.isCollapsed ? 'visible' : ''}">
+        <button class="nav-tab-btn" title="展開側邊欄">
+          <span class="nav-tab-icon">◀</span>
+          <span class="nav-tab-text">問題導航</span>
+        </button>
+      </div>
+    `;
 
     const headerHTML = `
       <div class="nav-header">
@@ -361,7 +417,7 @@ class NavigatorUI {
       </div>
     `;
 
-    sidebar.innerHTML = headerHTML + contentHTML;
+    sidebar.innerHTML = tabHTML + headerHTML + contentHTML;
 
     // 移除舊內容，只保留樣式連結
     const styleElement = this.shadowRoot.querySelector('link');
@@ -382,6 +438,15 @@ class NavigatorUI {
     if (toggleBtn) {
       toggleBtn.addEventListener('click', () => {
         this.isCollapsed = !this.isCollapsed;
+        this.render();
+      });
+    }
+
+    // 垂直標籤按鈕（展開用）
+    const tabBtn = this.shadowRoot.querySelector('.nav-tab-btn');
+    if (tabBtn) {
+      tabBtn.addEventListener('click', () => {
+        this.isCollapsed = false;
         this.render();
       });
     }

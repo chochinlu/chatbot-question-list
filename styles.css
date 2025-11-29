@@ -33,6 +33,76 @@
   transform: translateX(280px);
 }
 
+/* 完全隱藏狀態（透過 Popup 控制） */
+.nav-sidebar.hidden {
+  display: none !important;
+}
+
+/* ============================================================================
+   垂直標籤欄（收縮時顯示）
+   ============================================================================ */
+
+.nav-tab {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 100%;
+  background: rgba(33, 150, 243, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.nav-tab.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nav-tab-btn {
+  all: initial;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px 0;
+  transition: background 0.2s;
+  font-family: inherit;
+}
+
+.nav-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-tab-icon {
+  all: initial;
+  color: white;
+  font-size: 20px;
+  display: block;
+  font-family: inherit;
+}
+
+.nav-tab-text {
+  all: initial;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 2px;
+  display: block;
+  font-family: inherit;
+}
+
 /* ============================================================================
    標題欄
    ============================================================================ */
@@ -259,6 +329,10 @@
 
   .no-questions {
     color: #777;
+  }
+
+  .nav-tab {
+    background: rgba(33, 150, 243, 0.9);
   }
 }
 
